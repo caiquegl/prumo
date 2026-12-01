@@ -21,6 +21,7 @@ const flag = (name: string) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const max = Number(flag("max") ?? 20);
+const withSite = args.includes("--with-site"); // agências (white label): aceita quem já tem site
 
 if (args.includes("--reclassify")) {
   console.log(`reclassificados: ${await reclassifyNiches()}`);
@@ -50,7 +51,7 @@ let inserted = 0;
 for (const [query, city] of pairs) {
   const t = Date.now();
   try {
-    const r = useApify ? await collectLeadsApify({ query, city, max }) : await collectLeads({ query, city, max });
+    const r = useApify ? await collectLeadsApify({ query, city, max, withSite }) : await collectLeads({ query, city, max });
     inserted += r.inserted;
     console.log(
       `${r.query}: ${r.found} encontrados · ${r.inserted} novos · ${r.updated} já existiam · ${r.skippedWithSite} com site · ${r.skippedClosed} fechados · ${r.skippedNoMobile ?? 0} só fixo (${Math.round((Date.now() - t) / 1000)}s)`,

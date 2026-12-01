@@ -37,6 +37,7 @@ const SEARCH_TERM: Record<string, string> = {
   fotografo: "fotógrafo de eventos",
   pet: "banho e tosa",
   fitness: "personal trainer",
+  agencia: "agência de marketing",
 };
 
 /** O que o cliente quer fazer depois de conhecer o negócio. */
@@ -56,6 +57,7 @@ const NEXT_STEP: Record<string, string> = {
   fotografo: "pedir um orçamento",
   pet: "agendar",
   fitness: "marcar uma aula",
+  agencia: "fechar uma parceria",
 };
 
 const ACCENTS: Record<string, string> = { Japao: "Japão", Tatuape: "Tatuapé", Assuncao: "Assunção", Sao: "São", Joao: "João", Conceicao: "Conceição" };

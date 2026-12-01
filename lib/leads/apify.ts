@@ -97,7 +97,11 @@ function hours(list: ApifyPlace["openingHours"]): string[] | null {
   return list.filter((h) => h.day).map((h) => `${h.day}: ${(h.hours ?? "").replace(/\s+to\s+/g, "–")}`);
 }
 
-export async function collectLeadsApify(input: { query: string; city: string; max?: number }): Promise<CollectResult> {
+/**
+ * `withSite`: aceita empresas que já têm site (agências de marketing, parceiras de white label — pedido do Caique em
+ * 2026-12-01). O padrão continua pulando quem tem site próprio.
+ */
+export async function collectLeadsApify(input: { query: string; city: string; max?: number; withSite?: boolean }): Promise<CollectResult> {
   const max = Math.max(1, Math.min(60, Math.floor(input.max ?? 20)));
   const query = `${input.query.trim()} em ${input.city.trim()}`;
   const places = await runActor({
@@ -128,7 +132,7 @@ export async function collectLeadsApify(input: { query: string; city: string; ma
       result.skippedClosed++;
       continue;
     }
-    if (!isSocialOnly(p.website)) {
+    if (!input.withSite && !isSocialOnly(p.website)) {
       result.skippedWithSite++;
       continue;
     }

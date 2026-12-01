@@ -20,6 +20,7 @@ const NICHE_POINTS: Record<string, [number, string]> = {
   desentupidora: [9, "serviço de urgência: cliente busca no Google"],
   vidracaria: [9, "serviço de orçamento: cliente busca no Google"],
   marmoraria: [9, "serviço de orçamento: cliente busca no Google"],
+  agencia: [12, "agência parceira (white label): já vende site"],
   fotografo: [10, "nicho em teste (2026-11-26)"],
   pet: [10, "nicho em teste (2026-11-26)"],
   fitness: [10, "nicho em teste (2026-11-26)"],

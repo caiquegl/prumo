@@ -106,6 +106,13 @@ const LIST: Array<Omit<Niche, "rank">> = [
     queries: ["personal trainer", "studio de treinamento funcional"],
     match: /personal|funcional|crossfit|academia|muscula[cç][aã]o|treinamento/i,
   },
+  // Parceiras (2026-12-01): agências que vendem site e terceirizam o desenvolvimento (white label). Coletar com --with-site.
+  {
+    id: "agencia",
+    label: "Agências de marketing (parceiras white label)",
+    queries: ["agência de marketing digital", "agência de publicidade", "agência de social media"],
+    match: /ag[eê]ncia de (marketing|publicidade|propaganda|comunica|design|social)|marketing digital|publicidade|propaganda|social media|branding|tr[aá]fego pago/i,
+  },
 ];
 
 export const NICHES: Niche[] = LIST.map((n, i) => ({ ...n, rank: i + 1 }));
@@ -113,7 +120,7 @@ export const NICHES: Niche[] = LIST.map((n, i) => ({ ...n, rank: i + 1 }));
 export const NICHE_BY_ID: Record<string, Niche> = Object.fromEntries(NICHES.map((n) => [n.id, n]));
 
 /** Ordem de teste: automotiva antes de estética (as duas casam "estética"). */
-const MATCH_ORDER = ["auto", "odonto", "fisio", "pet", "fotografo", "estetica", "solar", "eventos", "fitness", "desentupidora", "vidracaria", "marmoraria", "piscinas", "escolas", "arquitetura"];
+const MATCH_ORDER = ["agencia", "auto", "odonto", "fisio", "pet", "fotografo", "estetica", "solar", "eventos", "fitness", "desentupidora", "vidracaria", "marmoraria", "piscinas", "escolas", "arquitetura"];
 
 /** Classifica pela categoria do Google; se não casar, pelo termo usado na busca. */
 export function classifyNiche(category?: string | null, searchQuery?: string | null): Niche | null {
