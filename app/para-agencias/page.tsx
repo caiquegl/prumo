@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 /**
@@ -29,6 +30,12 @@ const SERVICES = [
   { title: "E-commerce", text: "Loja virtual com catálogo, carrinho, pagamento e frete integrados.", price: "a partir de R$ 2.500", time: "cerca de 1 semana" },
   { title: "Sistemas e integrações", text: "Áreas de cliente, painéis, agendamento, automações, APIs e integrações com CRM e WhatsApp.", price: "sob orçamento", time: "conforme o escopo" },
   { title: "Manutenção mensal", text: "Ajustes, atualizações, hospedagem e suporte técnico para os sites da sua carteira.", price: "a partir de R$ 90/mês por site", time: "contínuo" },
+];
+
+const PORTFOLIO = [
+  { slug: "nexo", title: "Landing page de SaaS", tags: "3D interativo · bento animado · preços com alternância", desc: "Página escura com núcleo 3D, recursos em bento com brilho que segue o mouse e planos mensal/anual." },
+  { slug: "vertebra", title: "Site institucional de clínica", tags: "Agendamento online · animações na rolagem", desc: "Site claro e premium com agendamento interativo (especialidade, dia e horário) e jornada do paciente." },
+  { slug: "argila", title: "E-commerce", tags: "Produto em 3D · sacola · frete grátis", desc: "Loja com vaso em 3D que troca de esmalte ao vivo, grade de produtos e sacola lateral com quantidades." },
 ];
 
 const HOW = [
@@ -64,6 +71,38 @@ export default function Page() {
           Ver serviços e valores
         </a>
       </div>
+
+      <section className="mt-20 border-t border-line pt-10" aria-labelledby="portfolio">
+        <h2 id="portfolio" className="display text-[clamp(1.7rem,3.6vw,2.4rem)]">
+          Portfólio de vitrine
+        </h2>
+        <p className="mt-3 max-w-2xl text-ink-soft">
+          Projetos de demonstração com empresas fictícias, para você ver o nível de acabamento, animação e 3D que entrego. Abra e teste
+          no celular.
+        </p>
+        <ul className="mt-8 grid gap-6 md:grid-cols-3">
+          {PORTFOLIO.map((p) => (
+            <li key={p.slug}>
+              <a
+                href={`https://prumo-demos.vercel.app/vitrine/${p.slug}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block overflow-hidden rounded-2xl border border-line bg-bg-deep/50 transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                <span className="relative block aspect-[16/10] overflow-hidden">
+                  <Image src={`/portfolio/${p.slug}.jpg`} alt={`Prévia: ${p.title}`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top transition duration-700 group-hover:scale-105" />
+                </span>
+                <span className="block p-5">
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-coral">{p.tags}</span>
+                  <span className="mt-2 block text-lg font-semibold">{p.title}</span>
+                  <span className="mt-1 block text-[0.95rem] leading-relaxed text-ink-soft">{p.desc}</span>
+                  <span className="mt-3 inline-block text-sm font-semibold text-ink underline-offset-4 group-hover:underline">Abrir projeto ↗</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="mt-20 border-t border-line pt-10" aria-labelledby="como">
         <h2 id="como" className="display text-[clamp(1.7rem,3.6vw,2.4rem)]">
