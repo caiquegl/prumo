@@ -32,7 +32,7 @@ const MAX = FORCE ? flag("max", PER_RUN) : Math.min(PER_RUN, flag("max", PER_RUN
 /** Entre um lead e outro da mesma rodada: 3 a 5 min, aleatório (mensagens coladas parecem disparo em massa). */
 const runGap = () => (3 + Math.random() * 2) * 60_000;
 /** Intervalo mínimo entre dois envios (rodada extra/teste no meio da hora não dispara de novo). */
-const MIN_GAP_MS = 50 * 60_000;
+const MIN_GAP_MS = 40 * 60_000; // rodadas de 3 terminam ~10 min depois do :02; 40 min evita pular a rodada seguinte
 const DRY = args.includes("--dry");
 const CAP = Number(process.env.OUTREACH_DAILY_CAP || 27);
 
@@ -74,7 +74,7 @@ async function main() {
   const room = Math.max(0, CAP - (counts.sent_today ?? 0));
   const last = await lastOutboundAt();
   if (!FORCE && last && Date.now() - last.getTime() < MIN_GAP_MS) {
-    console.log(`último envio há ${Math.round((Date.now() - last.getTime()) / 60_000)} min (< 50) — nada a fazer`);
+    console.log(`último envio há ${Math.round((Date.now() - last.getTime()) / 60_000)} min (< 40) — nada a fazer`);
     return;
   }
   const target = Math.min(MAX, room);
