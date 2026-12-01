@@ -11,7 +11,7 @@
  * OUTREACH_DAILY_CAP (padrão 9); para o lote inteiro se o WhatsApp não estiver "open" ou cair no meio.
  * Nunca envia rascunho: só itens com status "approved".
  */
-import { ensureOpen, LEAD_GAP_MS, sendItem, StopAll } from "@/lib/outreach/send";
+import { ensureOpen, sendItem, StopAll } from "@/lib/outreach/send";
 import { enqueueDueFollowups } from "@/lib/outreach/followups";
 import { lastOutboundAt, nextApprovedOutbound, queueCounts } from "@/lib/outreach/store";
 import { notifyNumber, sendText } from "@/lib/whatsapp/evolution";
@@ -24,14 +24,17 @@ const flag = (n: string, d: number) => {
 };
 const FORCE = args.includes("--force");
 /**
- * Trava fixa: 1 primeiro contato por rodada, seja qual for o --max recebido (o cron-job.org manda inputs max=8 e
+ * Trava fixa: até PER_RUN primeiros contatos por rodada, seja qual for o --max recebido (o cron-job.org manda inputs max=8 e
  * em 2026-11-26 isso disparou 4 seguidos). Só --force libera mais.
  */
-const MAX = FORCE ? flag("max", 1) : Math.min(1, flag("max", 1));
+const PER_RUN = 3; // pedido do Caique em 2026-12-01: 3 primeiros contatos por rodada (era 1)
+const MAX = FORCE ? flag("max", PER_RUN) : Math.min(PER_RUN, flag("max", PER_RUN));
+/** Entre um lead e outro da mesma rodada: 3 a 5 min, aleatório (mensagens coladas parecem disparo em massa). */
+const runGap = () => (3 + Math.random() * 2) * 60_000;
 /** Intervalo mínimo entre dois envios (rodada extra/teste no meio da hora não dispara de novo). */
 const MIN_GAP_MS = 50 * 60_000;
 const DRY = args.includes("--dry");
-const CAP = Number(process.env.OUTREACH_DAILY_CAP || 9);
+const CAP = Number(process.env.OUTREACH_DAILY_CAP || 27);
 
 function spNow() {
   const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", weekday: "short", hour: "numeric", hour12: false }).formatToParts(new Date());
@@ -91,7 +94,7 @@ async function main() {
     let sentCount = 0;
     for (const [i, it] of items.entries()) {
       if (sentCount >= target) break;
-      if (i && results.at(-1)?.status === "ok") await sleep(LEAD_GAP_MS);
+      if (i && results.at(-1)?.status === "ok") await sleep(runGap());
       try {
         await ensureOpen();
         const sent = await sendItem(it);

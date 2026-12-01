@@ -383,8 +383,8 @@ export default function LeadsPage() {
     const skipped = chosen.length - ok.length;
     if (
       !confirm(
-        `Agendar ${ok.length} lead(s) para o disparo automático, 1 por hora em horário comercial` +
-          ` (seg–sex 9h–17h, sáb 9h–11h; uns ${Math.ceil(ok.length / 9)} dia(s) útil(eis)).` +
+        `Agendar ${ok.length} lead(s) para o disparo automático, 3 por hora em horário comercial` +
+          ` (seg–sex 9h–17h, sáb 9h–11h; uns ${Math.ceil(ok.length / 27)} dia(s) útil(eis)).` +
           (skipped ? `\n${skipped} selecionado(s) ficam de fora (já abordados, sem WhatsApp ou já na fila).` : "") +
           `\n\nMensagem que vai sair (exemplo para ${ok[0]!.name}):\n\n${sample}`,
       )
@@ -405,7 +405,7 @@ export default function LeadsPage() {
         return;
       }
       setQueued((q) => new Set([...q, ...ids]));
-      setNotice(`${json.enqueued ?? 0} lead(s) na fila: sai 1 por hora no horário comercial.`);
+      setNotice(`${json.enqueued ?? 0} lead(s) na fila: saem 3 por hora no horário comercial.`);
     } finally {
       setBulkBusy(false);
     }
@@ -698,7 +698,7 @@ export default function LeadsPage() {
           ) : null}
           <span className="mx-1 hidden h-5 w-px bg-white/25 sm:block" />
           <button type="button" disabled={bulkBusy} className={bulkBtn} onClick={() => void bulkEnqueue()}>
-            Agendar disparo (1/hora)
+            Agendar disparo (3/hora)
           </button>
           <button type="button" disabled={bulkBusy} className={bulkBtn} onClick={() => void bulkMarkContacted()}>
             Marcar abordado
