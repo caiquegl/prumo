@@ -1,4 +1,4 @@
-import { BUBBLE_GAP_MS, LEAD_GAP_MS } from "./send";
+import { BUBBLE_GAP_MS } from "./send";
 
 /**
  * Previsão do horário de envio de cada item aprovado, espelhando o runner de hora em hora:
@@ -37,8 +37,8 @@ export function estimateEta(
   opts: { now?: Date; perRun?: number; dailyCap?: number; sentToday?: number } = {},
 ): Record<number, string> {
   const now = opts.now ?? new Date();
-  const perRun = opts.perRun ?? 3;
-  const cap = opts.dailyCap ?? 27;
+  const perRun = opts.perRun ?? 6;
+  const cap = opts.dailyCap ?? 120;
   const out: Record<number, string> = {};
   const perDay = new Map<string, number>([[spParts(now).ymd, opts.sentToday ?? 0]]);
   let idx = 0;
@@ -51,7 +51,7 @@ export function estimateEta(
       const it = items[idx];
       out[it.id] = new Date(t).toISOString();
       const bubbles = it.text.split(/^\s*---\s*$/m).filter((p) => p.trim()).length;
-      t += LEAD_GAP_MS + Math.max(0, bubbles - 1) * BUBBLE_GAP_MS + 5_000;
+      t += 10 * 60_000 + Math.max(0, bubbles - 1) * BUBBLE_GAP_MS; // 1 a cada 10 min (2026-12-02)
       perDay.set(ymd, (perDay.get(ymd) ?? 0) + 1);
       inRun++;
       idx++;

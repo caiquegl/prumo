@@ -27,12 +27,12 @@ const FORCE = args.includes("--force");
  * Trava fixa: até PER_RUN primeiros contatos por rodada, seja qual for o --max recebido (o cron-job.org manda inputs max=8 e
  * em 2026-11-26 isso disparou 4 seguidos). Só --force libera mais.
  */
-const PER_RUN = 10; // pedido do Caique em 2026-12-01: 1 a cada 5 min dentro da rodada de hora em hora (cabe 10 em ~50 min)
+const PER_RUN = 6; // pedido do Caique em 2026-12-02: 1 a cada 10 min dentro da rodada de hora em hora (6 em ~50 min)
 const MAX = FORCE ? flag("max", PER_RUN) : Math.min(PER_RUN, flag("max", PER_RUN));
-/** Entre um lead e outro da mesma rodada: ~5 min (pedido do Caique). */
-const runGap = () => (5 + Math.random() * 0.5) * 60_000;
+/** Entre um lead e outro da mesma rodada: ~10 min (pedido do Caique em 2026-12-02). */
+const runGap = () => (10 + Math.random() * 0.5) * 60_000;
 /** Intervalo mínimo entre dois envios (rodada extra/teste no meio da hora não dispara de novo). */
-const MIN_GAP_MS = 4 * 60_000; // só evita rodada duplicada; com 1 a cada 5 min a rodada ocupa quase a hora toda
+const MIN_GAP_MS = 8 * 60_000; // só evita rodada duplicada; com 1 a cada 10 min a rodada ocupa quase a hora toda
 const DRY = args.includes("--dry");
 const CAP = Number(process.env.OUTREACH_DAILY_CAP || 27);
 
