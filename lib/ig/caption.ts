@@ -52,6 +52,10 @@ export function polishCaption(
   if (opts?.forStory || opts?.mediaType === "story") {
     return raw.slice(0, 2200);
   }
+  // Tag "organico": legenda escrita à mão sai exatamente como está (sem rodapé fixo nem hashtags automáticas).
+  if ((opts?.tags || []).some((t) => String(t).replace(/^#/, "").trim().toLowerCase() === "organico")) {
+    return raw.slice(0, 2200);
+  }
 
   const { body, existing } = stripExistingHashtags(raw);
   const withFooter = ensureFooter(body);
